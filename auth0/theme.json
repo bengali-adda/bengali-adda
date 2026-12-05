@@ -1,0 +1,57 @@
+{
+  "displayName": "Bengali Adda",
+  "colors": {
+    "primary_button": "#570606",
+    "primary_button_label": "#FAF5E6",
+    "secondary_button_border": "#A97852",
+    "secondary_button_label": "#570606",
+    "base_focus_color": "#2CD8EF",
+    "base_hover_color": "#3A0404",
+    "links_focused_components": "#7A1010",
+    "header": "#570606",
+    "body_text": "#1F1410",
+    "widget_background": "#FFFDF6",
+    "widget_border": "#D9C88A",
+    "input_labels_placeholders": "#7A1010",
+    "input_filled_text": "#1F1410",
+    "input_border": "#A97852",
+    "input_background": "#FFFDF6",
+    "icons": "#7A1010",
+    "error": "#DE1C10",
+    "success": "#0F7B5F"
+  },
+  "fonts": {
+    "font_url": "https://fonts.gstatic.com/s/hind/v18/5aU69_a8oxmIdGl4BA.woff2",
+    "links_style": "normal",
+    "reference_text_size": 16,
+    "title": { "size": 150, "bold": true },
+    "subtitle": { "size": 100, "bold": false },
+    "body_text": { "size": 100, "bold": false },
+    "buttons_text": { "size": 100, "bold": true },
+    "input_labels": { "size": 100, "bold": false },
+    "links": { "size": 100, "bold": true }
+  },
+  "borders": {
+    "button_border_weight": 1,
+    "buttons_style": "pill",
+    "button_border_radius": 999,
+    "input_border_weight": 1,
+    "inputs_style": "rounded",
+    "input_border_radius": 8,
+    "widget_corner_radius": 8,
+    "widget_border_weight": 2,
+    "show_widget_shadow": true
+  },
+  "widget": {
+    "logo_position": "center",
+    "logo_url": "https://bengali-adda.vercel.app/logo.jpg",
+    "logo_height": 80,
+    "header_text_alignment": "center",
+    "social_buttons_layout": "bottom"
+  },
+  "page_background": {
+    "background_color": "#570606",
+    "background_image_url": "",
+    "page_layout": "center"
+  }
+}
