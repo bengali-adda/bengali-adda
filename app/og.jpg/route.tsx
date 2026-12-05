@@ -1,10 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { site } from "@/content/site";
 
 // The 1200×630 share image used by every page's Open Graph and Twitter tags.
 // Prerendered at build time, so it is served as a static file.
+// ImageResponse only renders PNG, which comes out over 300 KB because of the
+// logo photo. WhatsApp drops share images above ~300 KB, so it is re-encoded
+// as JPEG to stay well under that limit.
 export const dynamic = "force-static";
 
 // Brand colors from DESIGN.md §2 (CSS variables are not available here).
@@ -17,7 +21,7 @@ export async function GET() {
   const logo = await readFile(join(process.cwd(), "public", "logo.jpg"));
   const logoSrc = `data:image/jpeg;base64,${logo.toString("base64")}`;
 
-  return new ImageResponse(
+  const png = new ImageResponse(
     (
       <div
         style={{
@@ -52,4 +56,12 @@ export async function GET() {
     ),
     { width: 1200, height: 630 },
   );
+
+  const jpeg = await sharp(Buffer.from(await png.arrayBuffer()))
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+
+  return new Response(new Uint8Array(jpeg), {
+    headers: { "Content-Type": "image/jpeg" },
+  });
 }
