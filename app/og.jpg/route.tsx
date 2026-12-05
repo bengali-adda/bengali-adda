@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { site } from "@/content/site";
 
-// The 1200×630 share image used by every page's Open Graph and Twitter tags.
+// The 1200×1200 square share image used by every page's Open Graph and Twitter tags.
 // Prerendered at build time, so it is served as a static file.
 // ImageResponse only renders PNG, which comes out over 300 KB because of the
 // logo photo. WhatsApp drops share images above ~300 KB, so it is re-encoded
@@ -28,33 +28,33 @@ export async function GET() {
           width: "100%",
           height: "100%",
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
-          gap: 64,
-          padding: "0 80px",
+          justifyContent: "center",
+          padding: 80,
+          textAlign: "center",
           background: `linear-gradient(135deg, ${MAROON} 0%, ${MAROON_DEEP} 100%)`,
-          border: `16px solid ${GOLD}`,
+          border: `20px solid ${GOLD}`,
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={logoSrc}
-          width={380}
-          height={380}
+          width={520}
+          height={520}
           alt=""
-          style={{ borderRadius: 999, border: `8px solid ${GOLD}` }}
+          style={{ borderRadius: 999, border: `10px solid ${GOLD}` }}
         />
-        <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div style={{ fontSize: 76, fontWeight: 700, color: GOLD, lineHeight: 1.05 }}>{site.name}</div>
-          <div style={{ fontSize: 34, color: CREAM, marginTop: 16 }}>{site.org}</div>
-          <div style={{ width: 120, height: 4, background: GOLD, margin: "36px 0" }} />
-          <div style={{ fontSize: 32, color: CREAM, lineHeight: 1.35 }}>{site.tagline}</div>
-          <div style={{ fontSize: 26, color: GOLD, marginTop: 20 }}>
-            {`${site.families} Bengali families in ${site.city}`}
-          </div>
+        <div style={{ fontSize: 96, fontWeight: 700, color: GOLD, lineHeight: 1.05, marginTop: 56 }}>{site.name}</div>
+        <div style={{ fontSize: 42, color: CREAM, marginTop: 20 }}>{site.org}</div>
+        <div style={{ width: 140, height: 5, background: GOLD, margin: "40px 0" }} />
+        <div style={{ fontSize: 40, color: CREAM, lineHeight: 1.35 }}>{site.tagline}</div>
+        <div style={{ fontSize: 32, color: GOLD, marginTop: 20 }}>
+          {`${site.families} Bengali families in ${site.city}`}
         </div>
       </div>
     ),
-    { width: 1200, height: 630 },
+    { width: 1200, height: 1200 },
   );
 
   const jpeg = await sharp(Buffer.from(await png.arrayBuffer()))
