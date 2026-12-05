@@ -14,7 +14,7 @@ export function pageMetadata({
   path: string;
 }): Metadata {
   const fullTitle = title ? `${title} | ${site.name}` : `${site.name} · ${site.nameBn} | ${site.org}`;
-  const image = { url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg", alt: `${site.name} · ${site.org}` };
+  const image = { url: "/og.jpg", width: 1200, height: 1200, type: "image/jpeg", alt: `${site.name} · ${site.org}` };
   return {
     ...(title ? { title } : {}),
     description,
@@ -30,7 +30,7 @@ export function pageMetadata({
       images: [image],
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: fullTitle,
       description,
       images: [image],
