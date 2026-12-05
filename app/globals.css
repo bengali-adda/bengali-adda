@@ -145,6 +145,7 @@ img { max-width: 100%; height: auto; }
 .section--gold h1, .section--gold h2, .section--gold h3 { color: var(--maroon); }
 .section--maroon { background: var(--maroon); color: var(--cream); }
 .section--maroon h2, .section--maroon h3 { color: var(--gold); }
+.section--maroon .card h3 { color: var(--heading); }
 .section--maroon a:not(.btn) { color: var(--gold-light); }
 
 .grid > *, .split > * { min-width: 0; }
