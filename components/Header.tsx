@@ -4,8 +4,29 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useUser } from "@auth0/nextjs-auth0/client";
 import { nav, site } from "@/content/site";
 import { Mandala } from "./Mandala";
+
+// Log in / My account link. /auth/* routes are handled by the Auth0 proxy, so
+// they use a plain <a> (full page navigation), not next/link. Renders nothing
+// while the session is loading so the label doesn't flicker.
+function AuthLink({ className, onNavigate }: { className: string; onNavigate?: () => void }) {
+  const { user, isLoading } = useUser();
+  if (isLoading) return null;
+  if (user) {
+    return (
+      <Link href="/account" className={className} onClick={onNavigate}>
+        My account
+      </Link>
+    );
+  }
+  return (
+    <a href="/auth/login?returnTo=/account" className={className}>
+      Log in
+    </a>
+  );
+}
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
@@ -68,9 +89,12 @@ export function Header() {
           </ul>
         </nav>
 
-        <Link href="/join" className="btn btn--primary header-cta">
-          Join us
-        </Link>
+        <div className="header-actions">
+          <AuthLink className="header-auth" />
+          <Link href="/join" className="btn btn--primary">
+            Join us
+          </Link>
+        </div>
 
         <button
           ref={openBtn}
@@ -106,6 +130,7 @@ export function Header() {
         <Link href="/join" className="btn btn--gold" onClick={() => setOpen(false)}>
           Join us
         </Link>
+        <AuthLink className="drawer__auth" onNavigate={() => setOpen(false)} />
         <Mandala className="drawer__mandala" />
       </div>
     </header>

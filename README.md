@@ -20,7 +20,7 @@ The website for **Bengali Adda (Bengali Welfare Society Lucknow)**, a community 
 ```sh
 npm install
 npm run dev     # dev server at http://localhost:3000
-npm run build   # production build; every route is prerendered as static
+npm run build   # production build; every route except /account is prerendered as static
 npm run start   # serve the production build
 npm run lint    # ESLint
 ```
@@ -43,6 +43,16 @@ All copy lives in `content/site.ts`, not in the pages. It comes from `community/
 The contact details in `content/site.ts` are **placeholders**. While `placeholder: true` is set, the site shows a warning. Replace them with real details and set it to `false`.
 
 If the logo changes, copy `brand/logo.jpg` over `app/icon.jpg`, `app/apple-icon.jpg` and `public/logo.jpg`.
+
+## Authentication
+
+Members log in with [Auth0](https://auth0.com) through `@auth0/nextjs-auth0`. The header shows **Log in**, or **My account** once a member is signed in, and `/account` is the members-only page.
+
+The Auth0 credentials come from the Auth0 integration on the Vercel project. To run login locally:
+
+1. Link the project and pull the credentials into `.env.local` (gitignored): `npx vercel link`, then `npx vercel env pull .env.local --environment=production`.
+2. Add `APP_BASE_URL=http://localhost:3000` to `.env.local`.
+3. In the Auth0 dashboard, under the application's settings, add `http://localhost:3000/auth/callback` to **Allowed Callback URLs** and `http://localhost:3000` to **Allowed Logout URLs**. Production needs the same entries for its own URL.
 
 ## Design
 

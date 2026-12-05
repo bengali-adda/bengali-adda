@@ -266,7 +266,17 @@ img { max-width: 100%; height: auto; }
   border-radius: 50%;
   background: var(--gold-deep);
 }
-.header-cta { display: none; }
+.header-actions { display: none; align-items: center; gap: 8px; }
+.header-auth {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 .menu-toggle {
   display: inline-flex;
@@ -283,7 +293,7 @@ img { max-width: 100%; height: auto; }
 
 @media (min-width: 1024px) {
   .nav { display: block; }
-  .header-cta { display: inline-flex; }
+  .header-actions { display: flex; }
   .site-header__inner .menu-toggle { display: none; }
 }
 
@@ -313,6 +323,18 @@ img { max-width: 100%; height: auto; }
 }
 .drawer li a[aria-current="page"] { color: var(--cream); }
 .drawer .btn { align-self: flex-start; position: relative; z-index: 1; }
+.drawer__auth {
+  align-self: flex-start;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--gold);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
 .drawer__mandala {
   position: absolute;
   right: -30%;
