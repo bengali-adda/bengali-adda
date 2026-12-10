@@ -281,7 +281,8 @@ img { max-width: 100%; height: auto; }
   cursor: pointer;
 }
 
-@media (min-width: 1024px) {
+/* Seven nav links need the full 1200px row; below 1280 the drawer is used. */
+@media (min-width: 1280px) {
   .nav { display: block; }
   .header-cta { display: inline-flex; }
   .site-header__inner .menu-toggle { display: none; }
@@ -576,6 +577,19 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(87 6 6 / 
   border: 1px solid var(--gold);
   font-size: 15px;
 }
+
+/* portfolio stats band (on maroon) */
+.stats {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 1024px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stats li { display: flex; flex-direction: column; gap: 4px; border-left: 2px solid var(--gold); padding-left: 16px; }
+.stats strong { font-family: var(--font-display); font-size: 40px; line-height: 1.1; color: var(--gold); }
+.stats span { font-size: 16px; }
+
+.record-list { padding-left: 20px; margin: 8px 0 0; display: grid; gap: 4px; }
 
 .pairs { display: grid; gap: 12px; margin: 24px 0; }
 .pairs p { margin: 0; font-size: 18px; }
