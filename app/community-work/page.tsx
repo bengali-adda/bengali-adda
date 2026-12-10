@@ -64,7 +64,7 @@ export default function CommunityWorkPage() {
         </div>
       </section>
 
-      <section className="section section--maroon" aria-labelledby="humanitarian">
+      <section className="section section--blush" aria-labelledby="humanitarian">
         <div className="container reading">
           <SectionHeading id="humanitarian" bn="মানবিকতার পক্ষে" en={humanitarian.title} />
           <p>{humanitarian.text}</p>

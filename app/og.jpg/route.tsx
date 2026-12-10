@@ -12,8 +12,8 @@ import { site } from "@/content/site";
 export const dynamic = "force-static";
 
 // Brand colors from DESIGN.md §2 (CSS variables are not available here).
-const MAROON = "#570606";
-const MAROON_DEEP = "#3A0404";
+const MAROON = "#5C2323";
+const MAROON_DEEP = "#3E1A1A";
 const GOLD = "#C4AC56";
 const CREAM = "#FAF5E6";
 

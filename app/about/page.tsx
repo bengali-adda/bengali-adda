@@ -44,7 +44,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--maroon" aria-labelledby="belonging">
+      <section className="section section--blush" aria-labelledby="belonging">
         <div className="container reading">
           <SectionHeading id="belonging" bn="জানা-শোনা" en="A growing sense of belonging" />
           {about.belonging.map((p) => (

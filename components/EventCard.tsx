@@ -12,7 +12,7 @@ export function EventCard({ item }: { item: EventItem }) {
     <article className="card card--strip" style={style}>
       <div className="card__head">
         <h3>{item.title}</h3>
-        <span className={`tag${item.accent === "red" ? " tag--light-text" : ""}`}>{item.tag}</span>
+        <span className="tag">{item.tag}</span>
       </div>
       {item.venue && <p className="card__meta">{item.venue}</p>}
       <p>{item.text}</p>

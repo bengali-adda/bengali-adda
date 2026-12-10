@@ -67,7 +67,7 @@ export default function MatrimonialPage() {
         </div>
       </section>
 
-      <section className="section section--maroon" aria-labelledby="community">
+      <section className="section section--blush" aria-labelledby="community">
         <div className="container reading" style={{ textAlign: "center", marginInline: "auto" }}>
           <SectionHeading id="community" bn="জানা-শোনার মধ্যে" en="Within a community you know" center />
           <p>

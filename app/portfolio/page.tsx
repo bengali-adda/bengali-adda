@@ -47,7 +47,7 @@ export default function PortfolioPage() {
               >
                 <div className="card__head">
                   <span className="card__bn" lang="bn">{p.titleBn}</span>
-                  <span className={`tag${p.accent === "red" ? " tag--light-text" : ""}`}>{p.tag}</span>
+                  <span className="tag">{p.tag}</span>
                 </div>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>

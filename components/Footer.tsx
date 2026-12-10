@@ -13,7 +13,7 @@ export function Footer() {
             <div className="footer-brand">
               <Image src="/logo.jpg" alt={site.logoAlt} width={72} height={72} />
               <div>
-                <p style={{ margin: 0, fontFamily: "var(--f-serif-bn)", fontSize: 22, color: "var(--gold)" }} lang="bn">
+                <p style={{ margin: 0, fontFamily: "var(--f-display-bn)", fontSize: 22, color: "var(--gold)" }} lang="bn">
                   {site.nameBn}
                 </p>
                 <p style={{ margin: 0 }}>
