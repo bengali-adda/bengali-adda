@@ -36,7 +36,7 @@ export default function EventsPage() {
             <article className="card card--strip" style={{ "--accent": "var(--festive-red)" } as CSSProperties}>
               <div className="card__head">
                 <div>
-                  <span className="tag tag--light-text">Latest edition</span>
+                  <span className="tag">Latest edition</span>
                   <h3 style={{ marginTop: 12 }}>{fest.title}</h3>
                   <p className="card__meta">{fest.venue}</p>
                 </div>
@@ -90,7 +90,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <section className="section section--maroon" aria-labelledby="tours">
+      <section className="section section--blush" aria-labelledby="tours">
         <div className="container">
           <SectionHeading id="tours" bn="একসাথে ভ্রমণ" en="Exploring together: group tours" />
           <p className="reading">

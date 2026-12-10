@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Hind, Hind_Siliguri, Noto_Serif_Bengali, Playfair_Display } from "next/font/google";
+import { Anek_Bangla, Baloo_Da_2, Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { Sidebar } from "@/components/Sidebar";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import "./globals.css";
 
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"], variable: "--f-playfair", display: "swap" });
-const serifBn = Noto_Serif_Bengali({ subsets: ["bengali"], weight: ["600", "700"], variable: "--f-serif-bn", display: "swap" });
-const hind = Hind({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-hind", display: "swap" });
-const hindBn = Hind_Siliguri({ subsets: ["bengali"], weight: ["400", "500", "600"], variable: "--f-hind-bn", display: "swap" });
+// All four are variable fonts, so every weight is available without listing them.
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--f-display", display: "swap" });
+const displayBn = Baloo_Da_2({ subsets: ["bengali"], variable: "--f-display-bn", display: "swap" });
+const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--f-body", display: "swap" });
+const bodyBn = Anek_Bangla({ subsets: ["bengali"], variable: "--f-body-bn", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -24,11 +26,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${serifBn.variable} ${hind.variable} ${hindBn.variable}`}>
+    <html lang="en" className={`${display.variable} ${displayBn.variable} ${body.variable} ${bodyBn.variable}`}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <Header />
-        <main id="main">{children}</main>
+        <div className="page-shell">
+          <main id="main" className="page-main">{children}</main>
+          <Sidebar />
+        </div>
         <Footer />
       </body>
     </html>

@@ -27,9 +27,10 @@ The logo sets the tone:
 | `--gold` | `#C4AC56` | Logo background | Signature brand surface: hero, header band, footer, section dividers |
 | `--gold-light` | `#D9C88A` | Tint of gold | Hover on gold surfaces, card borders |
 | `--gold-deep` | `#A97852` | Shading inside the mandala petals | Secondary ornament, muted icons on cream |
-| `--maroon` | `#570606` | Mandala outline, badge ring | Primary brand color: headings, nav, buttons, text on gold |
-| `--maroon-deep` | `#3A0404` | Darkened maroon | Button hover/pressed, footer on dark pages |
-| `--maroon-soft` | `#7A1010` | Lightened maroon | Links on cream, secondary headings |
+| `--maroon` | `#5C2323` | Mandala outline, badge ring (softened from `#570606`) | Primary brand color: headings, nav, buttons, text on gold |
+| `--maroon-deep` | `#3E1A1A` | Darkened maroon (softened from `#3A0404`) | Button hover/pressed, footer |
+| `--maroon-soft` | `#7D3530` | Lightened maroon (softened from `#7A1010`) | Links on cream, secondary headings |
+| `--blush` | `#F4E8DF` | Derived (warm tint) | Soft tinted section bands and sidebar boxes, instead of maroon |
 | `--cream` | `#FAF5E6` | Derived (paper) | Default page background for long reading |
 | `--ink` | `#1F1410` | Derived (warm black) | Body text |
 
@@ -37,7 +38,7 @@ The logo sets the tone:
 
 | Token | Hex | Figure | Suggested meaning |
 |---|---|---|---|
-| `--festive-red` | `#DE1C10` | Red dancer, বং glyph | Durga Puja, featured or urgent |
+| `--festive-red` | `#E0573F` | Red dancer, বং glyph (softened from `#DE1C10`) | Durga Puja, featured or urgent |
 | `--festive-yellow` | `#F8DD1D` | Yellow dancer | Saraswati Puja, kids and education |
 | `--festive-lime` | `#D7F431` | Lime dancer | Outdoor, picnics, sports |
 | `--festive-cyan` | `#2CD8EF` | Cyan dancer | Music, cultural programmes |
@@ -49,6 +50,8 @@ Rules for accents:
 - Put them **on maroon or as fills**, never as text on cream or gold (they fail contrast there, see §8).
 - One accent per component. Don't line up all five except in the "five dancers" divider motif (§4).
 
+**Eye comfort.** The logo's sampled reds are about 87% saturated, which is tiring on screen in large areas, so the maroons and festive red above are desaturated versions that keep the same hue. Use at most **one full-width maroon band per page** (plus the footer); use `.section--blush` for other tinted sections. Festive tags always take `--ink` text.
+
 ### 2.3 CSS tokens
 
 ```css
@@ -57,14 +60,15 @@ Rules for accents:
   --gold: #C4AC56;
   --gold-light: #D9C88A;
   --gold-deep: #A97852;
-  --maroon: #570606;
-  --maroon-deep: #3A0404;
-  --maroon-soft: #7A1010;
+  --maroon: #5C2323;
+  --maroon-deep: #3E1A1A;
+  --maroon-soft: #7D3530;
+  --blush: #F4E8DF;
   --cream: #FAF5E6;
   --ink: #1F1410;
 
   /* festive */
-  --festive-red: #DE1C10;
+  --festive-red: #E0573F;
   --festive-yellow: #F8DD1D;
   --festive-lime: #D7F431;
   --festive-cyan: #2CD8EF;
@@ -90,27 +94,27 @@ Swap roles: page `--maroon-deep`, surfaces `--maroon`, text `--cream`, headings 
 
 ## 3. Typography
 
-The site is bilingual. Bengali and Latin should feel like one family.
+The site is bilingual. Bengali and Latin should feel like one family. The voice is young and approachable (Gen Z friendly): chunky rounded-grotesque headings with tight tracking, a clean geometric body, and lowercase "sticker" labels. The traditional feel comes from the colour and ornament, not from the type.
 
 | Role | Bengali | Latin | Notes |
 |---|---|---|---|
-| Display / H1–H2 | **Noto Serif Bengali** 700 | **Playfair Display** 700 | Ceremonial, matches the badge lettering |
-| Headings H3–H4 | Noto Serif Bengali 600 | Playfair Display 600 | |
-| Body | **Hind Siliguri** 400/500 | **Hind** 400/500 | Same designer family, matched x-heights |
-| UI / labels / buttons | Hind Siliguri 600 | Hind 600, letter-spacing 0.04em, uppercase optional | Echoes the spaced caps "BENGALI ADDA" on the ring |
+| Display / H1–H2 | **Baloo Da 2** 800 | **Bricolage Grotesque** 800, tracking −0.02em (H1 −0.035em) | Friendly, characterful, big |
+| Headings H3–H4 | Baloo Da 2 700 | Bricolage Grotesque 700 | |
+| Body | **Anek Bangla** 400/500 | **Plus Jakarta Sans** 400/500 | Modern, open shapes |
+| UI / labels / buttons | Anek Bangla 600 | Bricolage Grotesque or Plus Jakarta Sans 700, **lowercase**, no letter-spacing | Section sub-lines are outlined pill "stickers", tilted −2deg |
 
-All are free on Google Fonts.
+All are free on Google Fonts, and all are variable fonts. Tracking and case changes never apply to Bengali: the `:lang(bn)` rule resets `letter-spacing` and `text-transform`.
 
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&family=Playfair+Display:wght@600;700&display=swap');
-
 :root {
-  --font-display: 'Playfair Display', 'Noto Serif Bengali', Georgia, serif;
-  --font-body: 'Hind', 'Hind Siliguri', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Baloo Da 2', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Anek Bangla', system-ui, sans-serif;
 }
 :lang(bn) {
-  --font-display: 'Noto Serif Bengali', serif;
-  --font-body: 'Hind Siliguri', sans-serif;
+  --font-display: 'Baloo Da 2', sans-serif;
+  --font-body: 'Anek Bangla', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
 }
 ```
 
@@ -169,7 +173,7 @@ Line weight: ornament strokes 1.5–2px at 1x. Ornament is always maroon on gold
 - Mobile: full-screen maroon drawer, gold links, mandala watermark.
 
 **Cards (events, news)**
-- Surface `--surface`, 1px `--border`, 8px radius, soft shadow `0 2px 8px rgb(87 6 6 / 0.08)`.
+- Surface `--surface`, 1px `--border`, 8px radius, soft shadow `0 2px 8px rgb(92 35 35 / 0.08)`.
 - Top edge: 4px strip in that card's festive color, or an alpana dot row.
 - Date badge: ring motif (maroon circle, gold inner ring, gold day number, cream month).
 
@@ -177,7 +181,7 @@ Line weight: ornament strokes 1.5–2px at 1x. Ornament is always maroon on gold
 - Festive fill with `--ink` or `--maroon` text (yellow, lime, cyan, orange). For red and magenta fills, use white or cream text and check size (see §8).
 
 **Section headings**
-- Bengali line in Noto Serif Bengali, maroon. English sub-line below in small spaced caps, `--gold-deep` on cream only at 18px+ bold, or maroon otherwise. Short alpana flourish under it.
+- Bengali line in Baloo Da 2, maroon. English sub-line below as a lowercase outlined pill "sticker" (Bricolage Grotesque 700, 15px, tilted −2deg) in the heading colour. Short alpana flourish under it.
 
 **Forms**
 - Inputs: surface bg, 1px `--gold-deep` border, 8px radius, maroon label above. Focus ring cyan. Error text `--maroon-soft` with an icon, not color alone.
@@ -203,18 +207,21 @@ Contrast ratios checked against WCAG 2.1 (AA: 4.5:1 normal text, 3:1 large text 
 
 | Foreground | Background | Ratio | Verdict |
 |---|---|---|---|
-| `--maroon` #570606 | `--gold` #C4AC56 | 6.54 | AA all text ✓ |
-| `--maroon` #570606 | `--cream` #FAF5E6 | 13.44 | AAA ✓ |
-| `--cream` #FAF5E6 | `--maroon` #570606 | 13.44 | AAA ✓ |
+| `--maroon` #5C2323 | `--gold` #C4AC56 | 5.46 | AA all text ✓ |
+| `--maroon` #5C2323 | `--cream` #FAF5E6 | 11.20 | AAA ✓ |
+| `--cream` #FAF5E6 | `--maroon` #5C2323 | 11.20 | AAA ✓ |
+| `--maroon` #5C2323 | `--blush` #F4E8DF | 10.15 | AAA ✓ |
+| `--ink` #1F1410 | `--blush` #F4E8DF | 14.97 | AAA ✓ |
 | `--ink` #1F1410 | `--cream` #FAF5E6 | 16.53 | AAA ✓ |
 | `--ink` #1F1410 | `--gold` #C4AC56 | 8.05 | AAA ✓ |
-| `--maroon-soft` #7A1010 | `--cream` | 10.09 | AAA ✓ |
-| `--festive-yellow` | `--maroon` | 10.71 | AAA ✓ |
-| `--festive-lime` | `--maroon` | 11.77 | AAA ✓ |
-| `--festive-cyan` | `--maroon` | 8.49 | AAA ✓ |
-| `--festive-magenta` | `--maroon` | 3.95 | Large text / UI only |
-| `--festive-red` | `--maroon` | 2.98 | Decorative only ✗ |
-| `--festive-red` | `--cream` | 4.50 | Just passes AA; prefer large text |
+| `--maroon-soft` #7D3530 | `--cream` | 7.95 | AAA ✓ |
+| `--festive-yellow` | `--maroon` | 8.93 | AAA ✓ |
+| `--festive-lime` | `--maroon` | 9.81 | AAA ✓ |
+| `--festive-cyan` | `--maroon` | 7.08 | AAA ✓ |
+| `--festive-magenta` | `--maroon` | 3.30 | Large text / UI only |
+| `--festive-red` | `--maroon` | 3.26 | Decorative only ✗ |
+| `--festive-red` | `--cream` | 3.44 | Never for text ✗ |
+| `--ink` | `--festive-red` | 4.81 | AA ✓ (tag text) |
 | `--gold` | `--cream` | 2.05 | Never for text ✗ |
 
 Other notes:

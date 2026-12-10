@@ -13,7 +13,7 @@ export function Footer() {
             <div className="footer-brand">
               <Image src="/logo.jpg" alt={site.logoAlt} width={72} height={72} />
               <div>
-                <p style={{ margin: 0, fontFamily: "var(--f-serif-bn)", fontSize: 22, color: "var(--gold)" }} lang="bn">
+                <p style={{ margin: 0, fontFamily: "var(--f-display-bn)", fontSize: 22, color: "var(--gold)" }} lang="bn">
                   {site.nameBn}
                 </p>
                 <p style={{ margin: 0 }}>
@@ -47,7 +47,16 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          © {new Date().getFullYear()} {site.org}. One Bengali, standing beside another.
+          <p style={{ margin: 0 }}>
+            © {new Date().getFullYear()} {site.org}. One Bengali, standing beside another.
+          </p>
+          <p className="footer-credit">
+            Developed by{" "}
+            <a href="https://d4rkr0n1n.github.io/" target="_blank" rel="noopener noreferrer">
+              Mridul Roy
+            </a>{" "}
+            with <span role="img" aria-label="love">❤️</span>
+          </p>
         </div>
       </div>
     </footer>

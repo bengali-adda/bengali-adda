@@ -22,6 +22,8 @@ export const nav = [
   { href: "/about", label: "Our Journey" },
   { href: "/events", label: "Events" },
   { href: "/community-work", label: "Community Work" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/matrimonial", label: "Matrimonial" },
   { href: "/guidelines", label: "Guidelines" },
 ];
 
@@ -235,4 +237,98 @@ export const rules = {
     { title: "Admin’s Decision is Final", text: "Admins reserve the right to delete any post or remove any member that disturbs the decorum of the group." },
   ],
   closing: "Let’s keep Bengali Adda a warm, positive, clutter-free, and culturally rich space for everyone.",
+};
+
+// Portfolio: a record of what Bengali Adda has done, drawn from the copy above.
+export const portfolio = {
+  lead: "Five years of programmes, festivals, publications and welfare drives, all made possible by volunteers who believed in the idea.",
+  stats: [
+    { value: site.families, label: "Bengali families connected" },
+    { value: "4", label: "Seasons of Bong Fest" },
+    { value: "4", label: "Editions of SRIJON" },
+    { value: String(welfare.items.length), label: "Welfare initiatives" },
+  ],
+  projects: [
+    {
+      title: "Bong Fest",
+      titleBn: "বং ফেস্ট",
+      tag: "Festival",
+      accent: "red",
+      text: "Our signature festival of music, dance, fashion, art, literature and food, now four seasons strong.",
+      href: "/events#bong-fest",
+    },
+    {
+      title: "Jolshaghor",
+      titleBn: "জলসাঘর",
+      tag: "Music",
+      accent: "cyan",
+      text: "Musical evenings, from Sheroes Hangout to CMS Gomti Nagar, that gave members a stage to perform.",
+      href: "/events#culture",
+    },
+    {
+      title: "Rabindra Sandhya",
+      titleBn: "রবীন্দ্র সন্ধ্যা",
+      tag: "Tagore",
+      accent: "magenta",
+      text: "A tribute to Rabindranath Tagore at Kaifi Azmi Auditorium, with a performance by Srabani Sen.",
+      href: "/events#culture",
+    },
+    {
+      title: "SRIJON magazine",
+      titleBn: "সৃজন",
+      tag: "Literature",
+      accent: "yellow",
+      text: "Our trilingual magazine in Bengali, Hindi and English, published in four editions.",
+      href: "/community-work#education",
+    },
+    {
+      title: "Bengali language classes",
+      titleBn: "বাংলা শিক্ষা",
+      tag: "Education",
+      accent: "lime",
+      text: "Online classes, held twice, that helped children learn and practise their mother tongue.",
+      href: "/community-work#education",
+    },
+    {
+      title: "Welfare drives",
+      titleBn: "পাশে আছি",
+      tag: "Welfare",
+      accent: "orange",
+      text: "Donations, blanket distribution, books for children and support for members in times of need.",
+      href: "/community-work#welfare",
+    },
+  ] as { title: string; titleBn: string; tag: string; accent: Festive; text: string; href: string }[],
+  record: [
+    { title: "Cultural programmes", items: culture.map((e) => (e.venue ? `${e.title}, ${e.venue}` : e.title)) },
+    { title: "Festivals & gatherings", items: gatherings.map((e) => e.title) },
+    { title: "Group tours", items: tours.map((e) => e.title) },
+    { title: "Welfare & support", items: welfare.items.map((e) => e.title) },
+  ],
+};
+
+// PLACEHOLDER: the community docs do not describe a matrimonial service.
+// This is sample copy. The committee should confirm how it works before launch.
+export const matrimonial = {
+  placeholder: true,
+  lead: "Many families hope to find a match within the community. Bengali Adda can help Bengali families in Lucknow get to know one another, in confidence and with respect.",
+  intro: [
+    "With more than 850 families in our community, a familiar name is often only one introduction away.",
+    "Our matrimonial corner is a voluntary, family-to-family service. We do not run a profile website or charge a fee. We simply help families who are looking connect with each other.",
+  ],
+  steps: [
+    "A parent, guardian or the candidate contacts the matrimonial coordinators.",
+    "Share a short profile privately with the coordinators. Profiles are never posted in the WhatsApp group.",
+    "Coordinators share a profile only with families who are also looking, and only with consent.",
+    "Families who are interested take it forward directly, at their own pace.",
+  ],
+  principles: [
+    { title: "Consent first", text: "Nothing is shared without the agreement of the candidate and their family." },
+    { title: "Privacy", text: "Profiles, photos and contact details stay with the coordinators and the families concerned." },
+    { title: "Adults only", text: "The service is for candidates of legal marriageable age who are actively looking." },
+    { title: "Families verify", text: "Bengali Adda makes introductions only. Families should do their own checks before going ahead." },
+    { title: "No pressure", text: "Any family may say no, or step back at any time, without explanation." },
+    { title: "Not in the group", text: "Please keep matrimonial requests out of the WhatsApp group, in line with our guidelines." },
+  ],
+  disclaimer:
+    "Bengali Adda does not verify profiles and is not responsible for decisions families make. Please make your own enquiries.",
 };

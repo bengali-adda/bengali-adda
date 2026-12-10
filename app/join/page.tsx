@@ -66,14 +66,14 @@ export default function JoinPage() {
         </div>
       </section>
 
-      <section className="section section--maroon" aria-labelledby="support">
+      <section className="section section--blush" aria-labelledby="support">
         <div className="container reading" style={{ textAlign: "center", marginInline: "auto" }}>
           <SectionHeading id="support" bn="একে অপরের পাশে" en="One Bengali, standing beside another" center />
           <p>
             Every programme, every donation drive, every cultural evening and every friendship adds another
             chapter to this journey. Come and be part of the next one.
           </p>
-          <p style={{ fontFamily: "var(--font-display)", fontSize: 25, color: "var(--gold)" }}>{site.tagline}</p>
+          <p style={{ fontFamily: "var(--font-display)", fontSize: 25, color: "var(--heading)" }}>{site.tagline}</p>
         </div>
       </section>
     </>
