@@ -745,7 +745,12 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(92 35 35 
   padding-top: 24px;
   font-size: 14px;
   opacity: 0.85;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
+.footer-credit { margin: 0; }
 
 /* ---------- motion (§4, §8) ---------- */
 
